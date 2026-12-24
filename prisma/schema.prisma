@@ -39,12 +39,13 @@ model Link {
 }
 
 model Phone {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   number    String
+  kind      PhoneKind @default(phone)
   linkId    String
-  link      Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  link      Link      @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 }
 
 model Click {
@@ -65,4 +66,9 @@ model Click {
 enum Plan {
   free
   pro
+}
+
+enum PhoneKind {
+  phone
+  username
 }
